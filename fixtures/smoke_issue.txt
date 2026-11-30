@@ -1,0 +1,7 @@
+Update docs/setup.md.
+
+Replace the exact substring "old documentation"
+with "new documentation".
+
+Preserve all other characters, including the
+surrounding words, punctuation and final newline.
