@@ -1,0 +1,26 @@
+[
+  {
+    "case": "16",
+    "input": "16-pull-request.md",
+    "exit_code": 0,
+    "runtime_ok": true,
+    "trace": "traces/25bda637ef4141acb19db82222fc1f1a/16",
+    "semantic_review": "pending"
+  },
+  {
+    "case": "17",
+    "input": "17-ci-build-log.txt",
+    "exit_code": 0,
+    "runtime_ok": true,
+    "trace": "traces/25bda637ef4141acb19db82222fc1f1a/17",
+    "semantic_review": "pending"
+  },
+  {
+    "case": "18",
+    "input": "18-maintainer-issue.md",
+    "exit_code": 0,
+    "runtime_ok": true,
+    "trace": "traces/25bda637ef4141acb19db82222fc1f1a/18",
+    "semantic_review": "pending"
+  }
+]

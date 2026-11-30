@@ -1,0 +1,10 @@
+[
+  {
+    "case": "18",
+    "input": "18-maintainer-issue.md",
+    "exit_code": 0,
+    "runtime_ok": true,
+    "trace": "traces/9cfac919d9614cd79cab032a9b0da5d2/18",
+    "semantic_review": "pending"
+  }
+]

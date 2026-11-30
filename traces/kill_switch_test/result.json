@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "cancelled": true,
+  "agent": {
+    "finished": false,
+    "summary": "",
+    "reason": "Cancelled",
+    "steps": 2,
+    "tokens": 2413
+  },
+  "verification": null
+}

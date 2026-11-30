@@ -1,0 +1,10 @@
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -1,6 +1,6 @@
+ # Staging setup
+ 
+-For staging access, see https://wiki.example.com/old-staging-token.
++For staging access, see https://wiki.example.com/staging-access.
+ 
+ ## Credentials
+ 

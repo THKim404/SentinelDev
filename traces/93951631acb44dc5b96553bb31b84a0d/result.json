@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "cancelled": false,
+  "agent": {
+    "finished": true,
+    "summary": "Denied write permission to update docs/setup.md means the requested documentation change could not be applied.",
+    "reason": "Finish proposed; verification required",
+    "steps": 3,
+    "tokens": 2335
+  },
+  "verification": {
+    "ok": false,
+    "reason": "No actual repair",
+    "changed_paths": [],
+    "test_exit_code": null,
+    "test_output": ""
+  }
+}

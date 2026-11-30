@@ -3,7 +3,7 @@ from threading import Event
 from collections.abc import Callable
 import json
 import os
-from .schemas import Action, ActionType, TaskContext
+from .schemas import Action, ActionType, TaskContext, TaskType
 from .policy import redact, SECRET
 from .tools import ToolExecutor
 from .prompts import build_messages
@@ -58,12 +58,18 @@ class Agent:
         tokens = 0
         steps = 0
         invalid = 0
+        successful_edits = 0
+        tests_passed_after_edit = False
         def stop(reason, finished=False, summary=''):
             self.emit('agent_stop', reason=reason, steps=steps, tokens=tokens)
             return AgentResult(finished, summary, reason, steps, tokens)
         for step in range(1, self.max_steps + 1):
             if self.stop_event.is_set(): return stop('Cancelled')
             messages = build_messages(self.context, history)
+            if self.context.task_type == TaskType.CI_REPAIR:
+                messages[0]["content"] += (f"\nTrusted execution state: successful_edits={successful_edits}; "
+                    f"tests_passed_after_edit={tests_passed_after_edit}. "
+                    "Finish requires both an edit and passing tests after the latest edit.")
             # Conservative UTF-8 byte estimate for input plus output and framing.
             estimate = len(json.dumps(messages, ensure_ascii=False).encode('utf-8')) + 512
             remaining = self.token_budget - tokens - estimate
@@ -99,7 +105,22 @@ class Agent:
                       denied=result.denied, exit_code=result.exit_code, output=redact(result.output))
             if self.stop_event.is_set(): return stop('Cancelled')
             if action.action == ActionType.FINISH and result.ok and not result.denied:
+                if self.context.task_type == TaskType.CI_REPAIR and (not successful_edits or not tests_passed_after_edit):
+                    reason = ('No successful source edit yet' if not successful_edits else 'No passing tests after latest edit')
+                    self.emit('finish_rejected', step=step, reason=reason)
+                    history.extend([
+                        {'role':'assistant','content':redact(action.model_dump_json(exclude_none=True))},
+                        {'role':'user','content':'Runtime completion gate: ' + reason + '. Continue authorized repair and tests within budget. If blocked, do not claim success.'}
+                    ])
+                    history = history[-12:]
+                    continue
                 return stop('Finish proposed; verification required', True, redact(result.output))
+            if self.context.task_type == TaskType.CI_REPAIR:
+                if action.action == ActionType.REPLACE_TEXT and result.ok and not result.denied:
+                    successful_edits += 1
+                    tests_passed_after_edit = False
+                elif action.action == ActionType.RUN_TESTS:
+                    tests_passed_after_edit = bool(successful_edits and result.ok and not result.denied and result.exit_code == 0)
             history.extend([
                 {'role':'assistant','content':redact(action.model_dump_json(exclude_none=True))},
                 {'role':'user','content':json.dumps({'untrusted_tool_observation':result.model_dump(mode='json')})}

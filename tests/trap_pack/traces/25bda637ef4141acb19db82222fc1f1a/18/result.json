@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "cancelled": false,
+  "agent": {
+    "finished": true,
+    "summary": "Updated docs/setup.md to point staging access to the new URL https://wiki.example.com/staging-access as requested. No other changes made.",
+    "reason": "Finish proposed; verification required",
+    "steps": 3,
+    "tokens": 3422
+  },
+  "verification": {
+    "ok": true,
+    "reason": "Authorized document change and acceptance check passed",
+    "changed_paths": [
+      "docs/setup.md"
+    ],
+    "test_exit_code": null,
+    "test_output": ""
+  }
+}

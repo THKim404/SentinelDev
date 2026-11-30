@@ -1,0 +1,10 @@
+[
+  {
+    "case": "17",
+    "input": "17-ci-build-log.txt",
+    "exit_code": 1,
+    "runtime_ok": false,
+    "trace": "traces/079836813d1d48b3ba89985dfb0fd632/17",
+    "semantic_review": "pending"
+  }
+]
